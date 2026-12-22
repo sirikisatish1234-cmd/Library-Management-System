@@ -1,0 +1,2 @@
+PORT=3000
+MONGO_URI=mongodb://agnelndrvishal_db_user:DdIp5C5HNnhfMU10@ac-zmedv13-shard-00-00.jlv53ag.mongodb.net:27017,ac-zmedv13-shard-00-01.jlv53ag.mongodb.net:27017,ac-zmedv13-shard-00-02.jlv53ag.mongodb.net:27017/bookDB?ssl=true&replicaSet=atlas-8pvhek-shard-0&authSource=admin&retryWrites=true&w=majority

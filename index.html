@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Management System</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body> 
+
+
+    <main class="dashboard">
+
+            <!-- =========================
+         HEADER
+    ========================== -->
+    <header class="topbar">
+
+        <div class="brand">
+            <i class="fa-solid fa-book-open"></i>
+            <h1>Book Management System ( UiMonk Work #9 )  </h1>
+        </div>
+
+        <div class="header-right">
+ 
+
+            <span class="header-divider"></span>
+
+            <div class="admin-profile">
+                <i class="fa-solid fa-circle-user"></i>
+                <span>Admin</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+        </div>
+
+    </header>
+
+
+        <!-- =========================
+             STATISTICS
+        ========================== -->
+        <section class="stats-grid">
+
+            <div class="stat-card stat-blue">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <div class="stat-content">
+                    <span class="stat-label">Total Books</span>
+                    <strong id="totalBooks">245</strong>
+                    
+                </div>
+
+            </div>
+
+
+            <div class="stat-card stat-green">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div class="stat-content">
+                    <span class="stat-label">Total Members</span>
+                    <strong id="totalMembers">128</strong>
+                  
+                </div>
+
+            </div>
+
+
+            <div class="stat-card stat-orange">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+
+                <div class="stat-content">
+                    <span class="stat-label">Books Issued</span>
+                    <strong id="booksIssued">37</strong>
+                    <button type="button" class="stat-link" id="viewIssuedBtn">
+                        View issued
+                    </button>
+                </div>
+
+            </div>
+
+ 
+
+        </section>
+
+
+        <!-- =========================
+             CRUD FORMS
+        ========================== -->
+        <section class="forms-grid">
+
+                <!-- =====================
+                 ADD AUTHOR
+            ====================== -->
+            <div class="form-card author-card">
+
+                <div class="form-title">
+                    <i class="fa-solid fa-user"></i>
+                    <h2>Add Author</h2>
+                </div>
+
+                <form id="authorForm">
+
+                    <input type="hidden" id="authorId" name="authorId">
+
+                    <div class="form-group">
+                        <label for="authorName">
+                            Author Name <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="authorName"
+                            name="name"
+                            placeholder="Enter author name"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="authorEmail">
+                            Email <span>*</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            id="authorEmail"
+                            name="email"
+                            placeholder="Enter email"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="authorCountry">
+                            Country
+                        </label>
+
+                        <input
+                            type="text"
+                            id="authorCountry"
+                            name="country"
+                            placeholder="Enter country">
+                    </div>
+
+ 
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn btn-green"
+                        id="saveAuthorBtn">
+
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Author</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+
+            <!-- =====================
+                 ADD BOOK
+            ====================== -->
+            <div class="form-card book-card">
+
+                <div class="form-title">
+                    <i class="fa-solid fa-book-open"></i>
+                    <h2>Add Book</h2>
+                </div>
+
+                <form id="bookForm">
+
+                    <input type="hidden" id="bookId" name="bookId">
+
+                    <div class="form-group">
+                        <label for="bookTitle">
+                            Book Title <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="bookTitle"
+                            name="title"
+                            placeholder="Enter book title"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="bookAuthor">
+                            Author <span>*</span>
+                        </label>
+
+                        <select id="bookAuthor" name="authorId" required>
+                            <option value="">Select author</option>
+                            <option value="author-1">James Clear</option>
+                            <option value="author-2">Robert Martin</option>
+                            <option value="author-3">Paulo Coelho</option>
+                        </select>
+                    </div>
+ 
+
+                    <div class="form-group">
+                        <label for="bookCopies">
+                            Total Copies <span>*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            id="bookCopies"
+                            name="totalCopies"
+                            placeholder="Enter total copies"
+                            min="1"
+                            required>
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn btn-blue"
+                        id="saveBookBtn">
+
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Book</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+        
+
+            <!-- =====================
+                 ADD MEMBER
+            ====================== -->
+            <div class="form-card member-card">
+
+                <div class="form-title">
+                    <i class="fa-solid fa-users"></i>
+                    <h2>Add Member</h2>
+                </div>
+
+                <form id="memberForm">
+
+                    <input type="hidden" id="memberId" name="memberId">
+
+                    <div class="form-group">
+                        <label for="memberName">
+                            Member Name <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="memberName"
+                            name="name"
+                            placeholder="Enter member name"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="memberEmail">
+                            Email <span>*</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            id="memberEmail"
+                            name="email"
+                            placeholder="Enter email"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="memberPhone">
+                            Phone
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="memberPhone"
+                            name="phone"
+                            placeholder="Enter phone number">
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="memberAddress">
+                            Address
+                        </label>
+
+                        <textarea
+                            id="memberAddress"
+                            name="address"
+                            placeholder="Enter address"></textarea>
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn btn-purple"
+                        id="saveMemberBtn">
+
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Member</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- =====================
+                 ISSUE BOOK
+            ====================== -->
+            <div class="form-card issue-card">
+
+                <div class="form-title">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    <h2>Issue Book</h2>
+                </div>
+
+                <form id="issueBookForm">
+
+                    <input type="hidden" id="issueId" name="issueId">
+
+                    <div class="form-group">
+                        <label for="issueMember">
+                            Member <span>*</span>
+                        </label>
+
+                        <select id="issueMember" name="memberId" required>
+                            <option value="">Select member</option>
+                            <option value="member-1">Rahul Sharma</option>
+                            <option value="member-2">Vishal Patil</option>
+                            <option value="member-3">Amit Shah</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="issueBook">
+                            Book <span>*</span>
+                        </label>
+
+                        <select id="issueBook" name="bookId" required>
+                            <option value="">Select book</option>
+                            <option value="book-1">Atomic Habits</option>
+                            <option value="book-2">Clean Code</option>
+                            <option value="book-3">Rich Dad Poor Dad</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="issueDate">
+                            Issue Date <span>*</span>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="issueDate"
+                            name="issueDate"
+                            required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="dueDate">
+                            Due Date <span>*</span>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dueDate"
+                            name="dueDate"
+                            required>
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn btn-orange"
+                        id="issueBookBtn">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Issue Book</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- =====================
+                 RETURN BOOK
+            ====================== -->
+            <div class="form-card return-card">
+
+                <div class="form-title">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <h2>Return Book</h2>
+                </div>
+
+                <form id="returnBookForm">
+
+                    <input type="hidden" id="returnId" name="returnId">
+
+                    <div class="form-group">
+                        <label for="returnMember">
+                            Member <span>*</span>
+                        </label>
+
+                        <select id="returnMember" name="memberId" required>
+                            <option value="">Select member</option>
+                            <option value="member-1">Rahul Sharma</option>
+                            <option value="member-2">Vishal Patil</option>
+                            <option value="member-3">Amit Shah</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="borrowedBook">
+                            Borrowed Book <span>*</span>
+                        </label>
+
+                        <select id="borrowedBook" name="bookId" required>
+                            <option value="">Select book</option>
+                        </select>
+
+                        <small id="borrowedBookHelp">
+                            Books borrowed by selected member
+                        </small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="returnDate">
+                            Return Date <span>*</span>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="returnDate"
+                            name="returnDate"
+                            required>
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn btn-teal"
+                        id="returnBookBtn">
+
+                        <i class="fa-regular fa-circle-check"></i>
+                        <span>Return Book</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             DATA TABLES
+        ========================== -->
+        <section class="tables-grid">
+
+            <!-- =====================
+                 BOOKS TABLE
+            ====================== -->
+            <div class="table-card books-table">
+
+                <div class="table-header">
+
+                    <div class="table-title">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h2>Books</h2>
+                    </div>
+
+                 
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table id="booksTable">
+
+                        <thead>
+                            <tr>
+                                 <th style="width: 30%;">Title</th>
+                                <th style="width: 30%;">Author</th>
+                                 <th style="width: 10%;">Copies</th>
+                                <th style="width: 10%;">Avail.</th>
+                                <th >Action</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody id="booksTableBody">
+
+                            <tr data-id="book-1">
+                                 <td>Atomic Habits</td>
+                                <td>James Clear</td>
+                                 <td>10</td>
+                                <td>7</td>
+                                <td class="action-buttons">
+
+                                
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="book-1"
+                                        title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="book-2">
+                                 <td>Clean Code</td>
+                                <td>Robert Martin</td>
+                                 <td>8</td>
+                                <td>6</td>
+                                <td class="action-buttons">
+ 
+
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="book-2">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="book-3">
+                                 <td>Rich Dad Poor Dad</td>
+                                <td>Robert Kiyosaki</td>
+                                 <td>12</td>
+                                <td>9</td>
+                                <td class="action-buttons">
+ 
+
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="book-3">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="book-4">
+                                 <td>The 5 AM Club</td>
+                                <td>Robin Sharma</td>
+                                 <td>6</td>
+                                <td>5</td>
+                                <td class="action-buttons">
+ 
+
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="book-4">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="book-5">
+                                 <td>Think and Grow Rich</td>
+                                <td>Napoleon Hill</td>
+                                 <td>9</td>
+                                <td>6</td>
+                                <td class="action-buttons">
+ 
+
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="book-5">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="book-6">
+                                 <td>The Alchemist</td>
+                                <td>Paulo Coelho</td>
+                                 <td>7</td>
+                                <td>4</td>
+                                <td class="action-buttons">
+ 
+
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="book-6">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="book-7">
+                                 <td>Deep Work</td>
+                                <td>Cal Newport</td>
+                                 <td>5</td>
+                                <td>3</td>
+                                <td class="action-buttons">
+ 
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="book-7">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================
+                 MEMBERS TABLE
+            ====================== -->
+            <div class="table-card members-table">
+
+                <div class="table-header">
+
+                    <div class="table-title">
+                        <i class="fa-solid fa-users"></i>
+                        <h2>Members</h2>
+                    </div>
+ 
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table id="membersTable">
+
+                        <thead>
+
+                            <tr>
+                                 <th style="width: 20%;">Name</th>
+                                <th style="width: 20%;">Email</th>
+                                <th style="width: 20%;">Phone</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="membersTableBody">
+
+                            <tr data-id="member-1">
+                                 <td>Rahul Sharma</td>
+                                <td>rahul@gmail.com</td>
+                                <td>9876543210</td>
+
+                                <td class="action-buttons">
+
+                                 
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="member-1"
+                                        title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="member-2">
+                                 <td>Vishal Patil</td>
+                                <td>vishal@gmail.com</td>
+                                <td>9876543211</td>
+
+                                <td class="action-buttons">
+
+                                  
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="member-2">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="member-3">
+                                 <td>Amit Shah</td>
+                                <td>amit@gmail.com</td>
+                                <td>9876543212</td>
+
+                                <td class="action-buttons">
+
+                                  
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="member-3">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="member-4">
+                                 <td>Sneha Mehta</td>
+                                <td>sneha@gmail.com</td>
+                                <td>9876543213</td>
+
+                                <td class="action-buttons">
+
+                                    
+
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="member-4">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="member-5">
+                                 <td>Pooja Verma</td>
+                                <td>pooja@gmail.com</td>
+                                <td>9876543214</td>
+
+                                <td class="action-buttons">
+ 
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="member-5">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="member-6">
+                                 <td>Karan Singh</td>
+                                <td>karan@gmail.com</td>
+                                <td>9876543215</td>
+
+                                <td class="action-buttons">
+ 
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="member-6">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+
+                            <tr data-id="member-7">
+                                 <td>Neha Kapoor</td>
+                                <td>neha@gmail.com</td>
+                                <td>9876543216</td>
+
+                                <td class="action-buttons">
+ 
+                                    <button
+                                        class="icon-btn btn-delete"
+                                        data-id="member-7">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- =====================
+                 BORROWING RECORDS
+            ====================== -->
+            <div class="table-card borrowing-table">
+
+                <div class="table-header">
+
+                    <div class="table-title">
+                        <i class="fa-regular fa-clock"></i>
+                        <h2>Borrowing Records</h2>
+                    </div>
+
+                
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table id="borrowingTable">
+
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">Member</th>
+                                <th style="width: 30%;">Book</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Return Date</th>
+                                <th>Status</th>
+                             </tr>
+                        </thead>
+
+                        <tbody id="borrowingTableBody">
+
+                            <tr data-id="borrow-1">
+                                 <td>Rahul Sharma</td>
+                                <td>Atomic Habits</td>
+                                <td>10/05/2026</td>
+                                <td>24/05/2026</td>
+                                <td>-</td>
+                                <td>
+                                    <span class="status status-issued">
+                                        Issued
+                                    </span>
+                                </td>
+                               
+                            </tr>
+
+
+                            <tr data-id="borrow-2">
+                                 <td>Vishal Patil</td>
+                                <td>Clean Code</td>
+                                <td>05/05/2026</td>
+                                <td>19/05/2026</td>
+                                <td>15/05/2026</td>
+                                <td>
+                                    <span class="status status-returned">
+                                        Returned
+                                    </span>
+                                </td>
+                                
+                            </tr>
+
+
+                            <tr data-id="borrow-3">
+                                 <td>Amit Shah</td>
+                                <td>Rich Dad Poor Dad</td>
+                                <td>08/05/2026</td>
+                                <td>22/05/2026</td>
+                                <td>-</td>
+                                <td>
+                                    <span class="status status-issued">
+                                        Issued
+                                    </span>
+                                </td>
+                               
+                            </tr>
+
+
+                            <tr data-id="borrow-4">
+                                 <td>Sneha Mehta</td>
+                                <td>The 5 AM Club</td>
+                                <td>09/05/2026</td>
+                                <td>23/05/2026</td>
+                                <td>-</td>
+                                <td>
+                                    <span class="status status-issued">
+                                        Issued
+                                    </span>
+                                </td>
+                                
+                            </tr>
+
+
+                            <tr data-id="borrow-5">
+                                 <td>Pooja Verma</td>
+                                <td>Think and Grow Rich</td>
+                                <td>07/05/2026</td>
+                                <td>21/05/2026</td>
+                                <td>18/05/2026</td>
+                                <td>
+                                    <span class="status status-returned">
+                                        Returned
+                                    </span>
+                                </td>
+                                
+                            </tr>
+
+
+                            <tr data-id="borrow-6">
+                                 <td>Karan Singh</td>
+                                <td>The Alchemist</td>
+                                <td>06/05/2026</td>
+                                <td>20/05/2026</td>
+                                <td>-</td>
+                                <td>
+                                    <span class="status status-issued">
+                                        Issued
+                                    </span>
+                                </td>
+                              
+                            </tr>
+
+
+                            <tr data-id="borrow-7">
+                                 <td>Neha Kapoor</td>
+                                <td>Deep Work</td>
+                                <td>11/05/2026</td>
+                                <td>25/05/2026</td>
+                                <td>-</td>
+                                <td>
+                                    <span class="status status-issued">
+                                        Issued
+                                    </span>
+                                </td>
+                                
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
